@@ -1,0 +1,23 @@
+
+name: Deploy PHP Application to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout GitHub repository
+        uses: actions/checkout@v4
+
+      - name: Deploy PHP application
+        run: |
+          install -m 664 index.php /var/www/html/index.php
+
+      - name: Verify PHP application
+        run: |
+          curl -f http://localhost/index.php
